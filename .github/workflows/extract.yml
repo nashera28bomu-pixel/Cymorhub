@@ -1,10 +1,10 @@
-name: Extract zip
+name: Extract Cymorhub zip
 
 on:
+  workflow_dispatch:
   push:
     paths:
-      - '*.zip'
-  workflow_dispatch:
+      - "Cymorhub-legendary-festive-2026.zip"
 
 permissions:
   contents: write
@@ -15,25 +15,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract zip files in repo root
+      - name: Extract zip into repo root
         run: |
-          shopt -s nullglob
-          zips=(*.zip)
-          if [ ${#zips[@]} -eq 0 ]; then
-            echo "No zip found in repo root."
-            exit 0
-          fi
-          for z in "${zips[@]}"; do
-            rm -rf /tmp/extract && mkdir /tmp/extract
-            unzip -q "$z" -d /tmp/extract
-            # If everything sits inside one top-level folder, step into it
-            if [ "$(ls -A /tmp/extract | wc -l)" -eq 1 ] && [ -d "/tmp/extract/$(ls /tmp/extract)" ]; then
-              cp -a "/tmp/extract/$(ls /tmp/extract)/." .
-            else
-              cp -a /tmp/extract/. .
-            fi
-            git rm -q -f "$z"
-          done
+          set -e
+          ZIP="Cymorhub-legendary-festive-2026.zip"
+          test -f "$ZIP"
+          mkdir /tmp/x
+          unzip -q "$ZIP" -d /tmp/x
+          # support both layouts: files at zip top level, or inside one folder
+          SRC=/tmp/x
+          if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/x -maxdepth 2 -name index.html | head -1)"); fi
+          test -f "$SRC/index.html"
+          cp -a "$SRC/." .
+          # legacy files removed in the redesign
+          rm -f assets/js/particles.js assets/js/loader.js
+          rm -f "$ZIP"
 
       - name: Commit and push
         run: |
@@ -41,5 +37,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && echo "Nothing to commit" && exit 0
-          git commit -m "Extract uploaded zip"
+          git commit -m "Extract CYMOR Beyond Digital (Original + Festive)"
           git push
