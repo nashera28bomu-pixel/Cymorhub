@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "Cymorhub-legendary-festive-2026.zip"
+      - "*.zip"
 
 permissions:
   contents: write
@@ -14,28 +14,49 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Extract zip into repo root
+      - name: Find and extract the zip
         run: |
-          set -e
-          ZIP="Cymorhub-legendary-festive-2026.zip"
-          test -f "$ZIP"
-          mkdir /tmp/x
-          unzip -q "$ZIP" -d /tmp/x
-          # support both layouts: files at zip top level, or inside one folder
-          SRC=/tmp/x
-          if [ ! -f "$SRC/index.html" ]; then SRC=$(dirname "$(find /tmp/x -maxdepth 2 -name index.html | head -1)"); fi
-          test -f "$SRC/index.html"
-          cp -a "$SRC/." .
-          # legacy files removed in the redesign
+          set -x
+          ls -la
+          ZIP=$(ls -t *.zip 2>/dev/null | head -n 1 || true)
+          if [ -z "$ZIP" ]; then
+            echo "::error::No .zip file found in the repo root. Upload the zip to the root folder of this branch."
+            exit 1
+          fi
+          echo "Using $ZIP"
+          sudo apt-get install -y unzip >/dev/null 2>&1 || true
+          rm -rf /tmp/x && mkdir -p /tmp/x
+          unzip -q -o "$ZIP" -d /tmp/x
+          # find the folder that contains index.html (zip root or one level down)
+          IDX=$(find /tmp/x -maxdepth 3 -name index.html -not -path "*/node_modules/*" | head -n 1 || true)
+          if [ -z "$IDX" ]; then
+            echo "::error::index.html not found inside $ZIP"
+            find /tmp/x -maxdepth 3 | head -50
+            exit 1
+          fi
+          SRC=$(dirname "$IDX")
+          echo "Source folder: $SRC"
+          # copy everything except git/workflow folders
+          rsync -a --exclude '.git' --exclude '.github' "$SRC"/ ./
+          # legacy files removed by the redesign
           rm -f assets/js/particles.js assets/js/loader.js
           rm -f "$ZIP"
+          ls -la
 
       - name: Commit and push
         run: |
+          set -x
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet && echo "Nothing to commit" && exit 0
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
           git commit -m "Extract CYMOR Beyond Digital (Original + Festive)"
-          git push
+          BRANCH="${GITHUB_REF_NAME}"
+          git pull --rebase origin "$BRANCH" || true
+          git push origin "HEAD:${BRANCH}"
