@@ -1,0 +1,128 @@
+[
+  {
+    "name": "JavaScript",
+    "caption": "WEB • APPS • BOTS",
+    "group": "Programming",
+    "purpose": "The language behind the web apps, bots and tools across the CYMOR portfolio."
+  },
+  {
+    "name": "Node.js",
+    "caption": "BACKEND • APIs",
+    "group": "Backend",
+    "purpose": "Runtime for the APIs and servers behind CYMOR products."
+  },
+  {
+    "name": "Express",
+    "caption": "SERVERS • REST",
+    "group": "Backend",
+    "purpose": "Server framework for REST endpoints and APIs."
+  },
+  {
+    "name": "MongoDB",
+    "caption": "DATA • ATLAS",
+    "group": "Databases",
+    "purpose": "Document database used with Atlas for application data."
+  },
+  {
+    "name": "Python",
+    "caption": "TOOLS • SCRIPTING",
+    "group": "Programming",
+    "purpose": "Tooling and scripting."
+  },
+  {
+    "name": "HTML",
+    "caption": "STRUCTURE",
+    "group": "Frontend",
+    "purpose": "Page structure for every interface."
+  },
+  {
+    "name": "CSS",
+    "caption": "INTERFACES",
+    "group": "Frontend",
+    "purpose": "Interfaces, layout and motion."
+  },
+  {
+    "name": "TypeScript",
+    "caption": "TYPED • SAFER CODE",
+    "group": "Programming",
+    "purpose": "Typed JavaScript, used in the Cloudy platform.",
+    "orbit": false
+  },
+  {
+    "name": "React",
+    "caption": "UI • COMPONENTS",
+    "group": "Frontend",
+    "purpose": "Component-based interfaces, used in Cloudy.",
+    "orbit": false
+  },
+  {
+    "name": "Tailwind CSS",
+    "caption": "UTILITY STYLING",
+    "group": "Frontend",
+    "purpose": "Utility-first styling, used in Cloudy.",
+    "orbit": false
+  },
+  {
+    "name": "HLS.js",
+    "caption": "VIDEO • STREAMING",
+    "group": "Frontend",
+    "purpose": "HLS video playback in CymorFootballLive.",
+    "orbit": false
+  },
+  {
+    "name": "Supabase",
+    "caption": "AUTH • DB • STORAGE",
+    "group": "Databases",
+    "purpose": "Authentication, database and file storage behind Cloudy.",
+    "orbit": false
+  },
+  {
+    "name": "Firebase",
+    "caption": "SYNC • PROGRESS",
+    "group": "Databases",
+    "purpose": "Cross-device progress sync in Cymor Code Learner.",
+    "orbit": false
+  },
+  {
+    "name": "IndexedDB",
+    "caption": "OFFLINE • BROWSER",
+    "group": "Databases",
+    "purpose": "Offline-first browser storage in Cymor Script Writer.",
+    "orbit": false
+  },
+  {
+    "name": "Groq",
+    "caption": "AI • MODELS",
+    "group": "AI & Automation",
+    "purpose": "One of the model providers blended in CymorAi.",
+    "orbit": false
+  },
+  {
+    "name": "Gemini",
+    "caption": "AI • MODELS",
+    "group": "AI & Automation",
+    "purpose": "One of the model providers blended in CymorAi.",
+    "orbit": false
+  },
+  {
+    "name": "HuggingFace",
+    "caption": "AI • MODELS",
+    "group": "AI & Automation",
+    "purpose": "One of the model providers blended in CymorAi.",
+    "orbit": false
+  },
+  {
+    "name": "GitHub",
+    "caption": "SOURCE • COMMITS",
+    "group": "Deployment & Infrastructure",
+    "purpose": "Automatic commits from the Cymor Website Builder.",
+    "orbit": false
+  },
+  {
+    "name": "Vercel",
+    "caption": "HOSTING • DEPLOY",
+    "group": "Deployment & Infrastructure",
+    "purpose": "Hosting and one-pass deployment for generated sites.",
+    "orbit": false
+  }
+]

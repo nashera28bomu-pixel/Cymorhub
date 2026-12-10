@@ -1,0 +1,18 @@
+/* ===== motion primitives ===== */
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* scroll choreography — individual transform props so they never fight the 3D tilt */
+.rv{opacity:0;filter:blur(5px);translate:0 36px;transition:opacity .8s var(--ease) var(--d,0ms),translate .9s var(--ease) var(--d,0ms),filter .8s var(--ease) var(--d,0ms)}
+.rv[data-rv="left"]{translate:-60px 0}.rv[data-rv="right"]{translate:60px 0}.rv[data-rv="zoom"]{translate:0 0;scale:.92}
+.rv.in{opacity:1;filter:none;translate:0 0;scale:1}
+html:not(.js) .rv{opacity:1;filter:none;translate:none}
+.tilt{position:relative;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0));transition:transform .28s var(--ease),border-color .3s,box-shadow .3s}
+.tilt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(var(--gold-rgb),.14),transparent 60%)}
+.tilt:hover::after{opacity:1}
+.tilt.rv{transition:opacity .8s var(--ease) var(--d,0ms),translate .9s var(--ease) var(--d,0ms),filter .8s var(--ease) var(--d,0ms),transform .28s var(--ease),border-color .3s,box-shadow .3s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1!important;filter:none!important;translate:none!important;scale:1!important}
+}

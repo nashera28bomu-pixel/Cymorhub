@@ -1,0 +1,37 @@
+/* ===== CYMOR — BEYOND DIGITAL · design tokens (permanent identity = "original" theme) ===== */
+:root{
+  /* surfaces */
+  --bg:#080A0E; --bg-deep:#050609; --bg-elevated:#0d1117; --bg-elevated-2:#131923;
+  /* text */
+  --ink:#F4F1E9; --muted:#A7A9AE; --muted-dim:#7f838a;
+  --line:rgba(244,241,233,.08); --line-strong:rgba(244,241,233,.16);
+  /* brand */
+  --gold:#D5B66C; --gold-light:#E8CA83; --gold-deep:#9c7f3c; --gold-rgb:213,182,108;
+  --emerald:#124C38; --emerald-lit:#2FA57A; --emerald-deep:#08150F; --emerald-rgb:47,165,122;
+  --burgundy:#8B2635; --silver:#A7A9AE;
+  --gold-grad:linear-gradient(135deg,#F1DCA0 0%,#D5B66C 48%,#B28F43 100%);
+  --on-gold:#17120a;
+  --live:#3fc896;
+  /* glass (use sparingly: nav, cards that float, overlays) */
+  --glass-bg:linear-gradient(145deg,rgba(244,241,233,.06),rgba(244,241,233,.015));
+  --glass-bg-strong:linear-gradient(145deg,rgba(244,241,233,.10),rgba(244,241,233,.03));
+  --glass-border:rgba(var(--gold-rgb),.16);
+  --glass-hi:inset 0 1px 0 rgba(244,241,233,.10);
+  --glass-shadow:0 22px 60px -24px rgba(0,0,0,.85);
+  --blur:blur(14px) saturate(130%);
+  /* glow — restrained */
+  --glow-gold:0 0 0 1px rgba(var(--gold-rgb),.35),0 10px 34px -10px rgba(var(--gold-rgb),.45);
+  --glow-emerald:0 0 0 1px rgba(var(--emerald-rgb),.35),0 10px 34px -12px rgba(var(--emerald-rgb),.5);
+  /* legacy aliases used by older modules */
+  --accent:var(--emerald-lit); --accent-light:#7ad8b4; --accent-2:var(--burgundy);
+  /* type */
+  --font-display:'Sora','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --font-serif:'Cormorant Garamond',Georgia,serif;
+  /* layout */
+  --wrap:1180px; --radius-sm:10px; --radius-md:16px; --radius-lg:24px; --gap:20px;
+  --section-y:clamp(72px,10vw,128px);
+  /* motion */
+  --ease:cubic-bezier(.22,1,.36,1); --ease-snap:cubic-bezier(.65,0,.35,1);
+}

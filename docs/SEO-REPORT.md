@@ -1,0 +1,2 @@
+# SEO report
+Title, meta description, canonical, Open Graph and Twitter cards (`assets/og-cover.png`), JSON-LD (@graph: Organization/ProfessionalService with 8-service OfferCatalog, Person, WebSite; `sameAs` only from existing socials), `sitemap.xml`, `robots.txt` (unchanged), `manifest.json` with PNG + maskable icons, `theme-color`, single `h1`, semantic landmarks. Lighthouse SEO 100 (mobile and desktop). No fabricated ratings, reviews or awards in structured data.

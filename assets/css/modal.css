@@ -1,0 +1,22 @@
+/* ===== project detail overlay ===== */
+.modal-overlay{position:fixed;inset:0;z-index:950;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,5,7,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.project-modal{position:relative;width:100%;max-width:680px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:8px 24px 28px;background:linear-gradient(160deg,var(--bg-elevated-2),var(--bg-elevated));transform:translateY(40px) scale(.98);opacity:0;transition:transform .5s var(--ease),opacity .3s}
+.modal-overlay.open .project-modal{transform:none;opacity:1}
+.modal-handle{width:36px;height:4px;border-radius:4px;background:var(--line-strong);margin:12px auto 18px}
+.modal-thumb{aspect-ratio:16/9;border-radius:14px;margin-bottom:20px;border:1px solid var(--line-strong)}
+.modal-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.modal-title h3{font-size:24px}
+.modal-desc{color:var(--muted);font-size:15px;line-height:1.65;margin-bottom:18px}
+.modal-sub{font:500 11px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:20px 0 12px}
+.modal-features{display:grid;gap:10px}
+.modal-features li{position:relative;padding-left:20px;font-size:14px}
+.modal-features li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.modal-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.modal-facts div{padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.modal-facts dt{font:400 10.5px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dim)}.modal-facts dd{font-size:14px;margin-top:3px}
+.modal-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.modal-ctas>*{flex:1 1 auto}
+.modal-close{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:rgba(8,10,14,.8);border:1px solid var(--line-strong);color:var(--ink);display:grid;place-items:center;font-size:15px;cursor:pointer;transition:border-color .2s}
+.modal-close:hover{border-color:var(--gold)}
+@media(min-width:768px){.modal-overlay{align-items:center;padding:24px}.project-modal{border-radius:24px;padding:12px 32px 32px}.modal-handle{display:none}.project-modal{margin-top:0}}

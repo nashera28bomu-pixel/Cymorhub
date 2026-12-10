@@ -1,0 +1,30 @@
+/* ===== THEMES =====
+   data-theme="original" → the permanent premium identity (tokens in variables.css).
+   data-theme="festive"  → seasonal edition: only TOKENS change here; seasonal decoration lives in festive.css.
+   Remove this block + festive.css/festive.js and the site is simply the original theme. */
+html[data-theme="festive"]{
+  --bg:#06100c; --bg-deep:#040a07; --bg-elevated:#0a1612; --bg-elevated-2:#0f1f19;
+  --gold:#E2C270; --gold-light:#F4DC96; --gold-rgb:226,194,112;
+  --emerald-lit:#2EB080; --emerald-rgb:46,176,128; --emerald-deep:#06150f;
+  --burgundy:#A02C3E;
+  --glass-border:rgba(var(--gold-rgb),.22);
+  --live:#4fd7a6;
+}
+/* content that only exists in one theme (no JS needed, hidden from assistive tech too) */
+[data-theme-only]{display:none}
+html[data-theme="original"] [data-theme-only="original"],
+html[data-theme="festive"] [data-theme-only="festive"]{display:revert}
+html[data-theme="original"] .h1-set[data-theme-only="original"],
+html[data-theme="festive"] .h1-set[data-theme-only="festive"]{display:block}
+/* smooth theme transition (class is added for 0.9s by theme.js) */
+html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:background-color .7s ease,color .7s ease,border-color .7s ease,box-shadow .7s ease,opacity .7s ease!important}
+/* theme controls */
+.theme-toggle{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--gold-rgb),.08);border:1px solid rgba(var(--gold-rgb),.28);color:var(--gold-light);cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.theme-toggle:hover{background:rgba(var(--gold-rgb),.16);border-color:var(--gold);transform:rotate(18deg)}
+.theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .ic-fest{display:none}
+html[data-theme="festive"] .theme-toggle .ic-fest{display:block}html[data-theme="festive"] .theme-toggle .ic-orig{display:none}
+.theme-toggle[hidden],.theme-seg[hidden]{display:none}
+.theme-seg{display:inline-flex;padding:4px;border-radius:100px;border:1px solid var(--line-strong);background:rgba(244,241,233,.04)}
+.theme-seg button{font:500 12px var(--font-body);color:var(--muted);background:none;border:0;padding:9px 16px;border-radius:100px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.theme-seg button.on,.theme-seg button[aria-checked="true"]{background:var(--gold-grad);color:var(--on-gold);font-weight:600}

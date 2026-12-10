@@ -1,0 +1,19 @@
+/* ===== editorial case-study layout (featured projects) ===== */
+.project-modal.is-case{max-width:1040px}
+.cs-hero .project-thumb{border-radius:14px;border:1px solid var(--line-strong);margin:18px 0 8px;box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}
+.cs-head{margin:18px 0 6px}.cs-head h3{font-size:clamp(28px,4.4vw,46px);margin:6px 0 12px}
+.cs-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:400 12px var(--font-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.cs-block{padding:22px 0;border-top:1px solid var(--line)}
+.cs-block h4{display:flex;align-items:baseline;gap:12px;font-size:17px;margin-bottom:12px}
+.cs-block h4 i{font:500 12px var(--font-mono);font-style:normal;color:var(--gold);letter-spacing:.14em}
+.cs-block p{color:var(--muted);font-size:15.5px;line-height:1.7;max-width:70ch}
+.cs-list{display:grid;gap:10px}.cs-list li{position:relative;padding-left:20px;font-size:14.5px}
+.cs-list li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.cs-shots{display:grid;gap:12px;margin-top:10px}.cs-shots img{border-radius:12px;border:1px solid var(--line)}
+@media(min-width:900px){
+  .project-modal.is-case{display:grid;grid-template-columns:1.05fr 1fr;column-gap:36px;align-content:start}
+  .project-modal.is-case .modal-close{grid-column:auto}
+  .project-modal.is-case .cs-hero{position:sticky;top:0;align-self:start;grid-column:1;grid-row:1/span 3}
+  .project-modal.is-case .cs-body{grid-column:2}
+  .project-modal.is-case .modal-ctas{grid-column:2}
+}
