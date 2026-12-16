@@ -49,6 +49,14 @@ Still 100% vanilla HTML/CSS/JS — no framework, no build step, no trackers, no 
 
 **Page order:** Intro → Hero → Services → Projects (featured carousel, grid/network, filters, detail modal) → Technology constellation → Innovation Lab → Process → Why CYMOR → Founder → Trust/Testimonials → System dashboard → Inquiry form → Footer. `Ctrl/⌘+K` opens the command palette.
 
+### Portfolio 2.1 additions
+- **Intro text** is now centred in the viewport (`.intro-copy` fills the screen as a centred grid, `z-index` above canvas and vignette; `100vh`→`100dvh`; emblem lifted above it in `intro.js`).
+- **Typewriter hero** (`hero.js`): five exact sentences, type → hold → delete → next, one timer loop, paused when the tab/hero is off-screen, invisible ghost copies reserve the tallest height (no layout shift), static first sentence under reduced motion. Edit the sentences in the `SENTENCES` array.
+- **GitHub profiles**: `data/socials.json` → `github[]` (label, handle, url, description). Rendered as cards in About, rows in Contact and chips in the footer.
+- **Project buttons**: each card/modal shows *Live Demo* (`url`/`liveUrl`), *Source Code* (`repoUrl`, legacy `githubUrl` still works) and *Pair WhatsApp Device* (`pairingUrl`) **only when that URL exists**. Add a project = add one object to `data/projects.json`.
+- `shot:false` on a project means "no screenshot yet" (branded card instead of a 404). Remove it once `assets/projects/<id>.jpg` exists (the weekly screenshots workflow creates it for projects with a live `url`).
+- Ownership ("Maintained by: Personal project / CYMOR TECH SERVICES") is derived from the repo URL and shown in the project modal. Tag filter chips appear only for tags used by 2+ projects; every tag stays searchable.
+
 ### Themes (Original / Festive)
 - All seasonal settings live in **`assets/js/config.js`**: `festive.start/end` (Nairobi time), `enabled`, `auto`, `intensity`, `greeting`, `footerLines`.
 - Inside the window Festive is the default; after `end` the site is permanently Original. Visitors can switch any time (nav button / mobile menu / palette); the choice is saved in `localStorage` (`cymor-theme`).

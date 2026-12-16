@@ -18,7 +18,9 @@
     document.querySelectorAll('#filter-row .filter-chip').forEach(c => { const on = c.dataset.filter === active; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on); });
   }
   document.addEventListener('cymor:projects-ready', e => {
-    const keys = new Set(); e.detail.forEach(p => { if(p.category) keys.add(p.category); (p.tags || []).forEach(t => keys.add(t)); });
+    const keys = new Set(), tagCount = {};
+    e.detail.forEach(p => { if(p.category) keys.add(p.category); (p.tags || []).forEach(t => { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+    Object.keys(tagCount).forEach(t => { if(tagCount[t] >= 2) keys.add(t); });   // single-use tags stay searchable but don't clutter the chip row
     const ks = ['all', ...[...keys].sort((a, b) => (ORDER.indexOf(a) + 99) % 99 - (ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b))];
     const row = document.getElementById('filter-chips'); if(!row) return;
     row.innerHTML = ks.map(k => `<button type="button" class="filter-chip" data-filter="${esc(k)}" aria-pressed="false">${esc(label(k))}</button>`).join('');

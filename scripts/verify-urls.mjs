@@ -1,5 +1,5 @@
 // Usage: node scripts/verify-urls.mjs <original-dir-or-json-dir>
-// Compares every project URL and all socials against the original files. Exit 1 on any difference.
+// Verifies every ORIGINAL field (all project URLs, names, socials …) is unchanged. Additions (new projects/fields) are allowed and reported. Exit 1 on any changed/removed original value.
 import fs from 'node:fs';
 import path from 'node:path';
 const orig = process.argv[2];
@@ -12,8 +12,8 @@ for (const f of ['projects.json', 'socials.json']) {
   const a = flat(load(path.join(orig, f))), b = new Map(flat(load(path.join(cur, f))));
   let n = 0;
   for (const [k, v] of a) { n++; if (b.get(k) !== v) { bad++; console.error(`DIFF ${f} ${k}\n  orig: ${v}\n  now:  ${b.get(k)}`); } }
-  if (b.size !== a.length) { bad++; console.error(`${f}: field count ${a.length} -> ${b.size}`); }
-  console.log(`${f}: ${n} fields compared`);
+  const added = [...b.keys()].filter(k => !a.some(([x]) => x === k));
+  console.log(`${f}: ${n} original fields compared, ${added.length} new fields added (allowed: additive only)`);
 }
-console.log(bad ? `FAIL (${bad})` : 'OK — all project URLs and socials identical to original');
+console.log(bad ? `FAIL (${bad})` : 'OK — all project URLs and socials unchanged from original');
 process.exit(bad ? 1 : 0);

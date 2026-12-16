@@ -16,6 +16,24 @@
 .btn-mini.primary{background:var(--gold-grad);color:var(--on-gold);border-color:transparent}
 .btn-mini.primary:hover{color:var(--on-gold);filter:brightness(1.06)}
 .btn-mini.disabled{opacity:.5;pointer-events:none}
+.btn-mini .ic{flex:none;opacity:.85}.btn-mini>span{white-space:nowrap}
+.btn-mini.src{border-color:rgba(var(--gold-rgb),.45)}.btn-mini.src .ic:first-child{color:var(--gold-light);opacity:1}
+.btn-mini.ghost{border-color:transparent;color:var(--muted);padding-inline:12px}.btn-mini.ghost:hover{color:var(--gold-light);border-color:var(--line-strong)}
+.btn-mini:focus-visible,.gh-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.modal-ctas .ic{vertical-align:-2px;margin-right:4px}
+.gh-title{font:500 11px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.gh-cards{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.gh-cards[hidden]{display:none}
+.gh-card{display:flex;gap:14px;align-items:flex-start;height:100%;padding:16px 16px 16px 14px;border:1px solid var(--line-strong);border-radius:16px;background:var(--glass-bg);color:var(--ink);transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.gh-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 34px -18px rgba(var(--gold-rgb),.5)}
+.gh-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(var(--gold-rgb),.4);color:var(--gold-light);background:rgba(var(--gold-rgb),.08)}.gh-ic .ic{width:22px;height:22px}
+.gh-card.org .gh-ic{border-color:rgba(var(--emerald-rgb,52,164,122),.55);color:var(--emerald-lit);background:rgba(var(--emerald-rgb,52,164,122),.1)}
+.gh-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gh-kind{font:500 10px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.gh-card.org .gh-kind{color:var(--emerald-lit)}
+.gh-tx b{font:600 15px var(--font-display);color:var(--ink)}
+.gh-handle{font:12px var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
+.gh-desc{font-size:13px;line-height:1.5;color:var(--muted)}
+.gh-go{margin-left:auto;color:var(--muted);transition:color .3s,transform .3s}.gh-card:hover .gh-go{color:var(--gold-light);transform:translate(2px,-2px)}
+@media(max-width:700px){.gh-cards{grid-template-columns:1fr}.pc-actions .btn-mini{flex:1 1 auto}}
 .btn-primary.wide{width:100%}
 
 /* status + tags */

@@ -31,16 +31,29 @@ CYMOR.socialLinks = function(){
   if(d.telegram) out.push({kind:'Telegram', text:'@' + hs(d.telegram), label:'Telegram @' + hs(d.telegram), href:`https://t.me/${hs(d.telegram)}`});
   (d.instagram || []).forEach(h => out.push({kind:'Instagram', text:'@' + hs(h), label:'Instagram @' + hs(h), href:`https://instagram.com/${hs(h)}`}));
   if(d.tiktok) out.push({kind:'TikTok', text:'@' + hs(d.tiktok), label:'TikTok @' + hs(d.tiktok), href:`https://tiktok.com/@${hs(d.tiktok)}`});
+  (d.github || []).forEach(g => { const u = safeUrl(g.url); if(u) out.push({kind:'GitHub', rowKind:g.label, text:g.handle, label:g.label + ' on GitHub (opens in a new tab)', href:g.url}); });
   return out.filter(x => x.href);
 };
 function renderSocialLists(){
   const links = CYMOR.socialLinks();
   document.querySelectorAll('[data-social-list]').forEach(box => {
     const compact = box.dataset.socialList === 'compact';
-    box.innerHTML = links.map(s => `<li><a class="${compact ? 'social-chip' : 'contact-row'}" href="${esc(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}"><b>${esc(s.kind)}</b>${compact ? (/WhatsApp|Instagram/.test(s.kind) ? `<span>&nbsp;· ${esc(s.text)}</span>` : '') : `<span>${esc(s.text)}</span>`}</a></li>`).join('');
+    box.innerHTML = links.map(s => `<li><a class="${compact ? 'social-chip' : 'contact-row'}" href="${esc(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}"><b>${esc(compact ? s.kind : (s.rowKind || s.kind))}</b>${compact ? (/WhatsApp|Instagram|GitHub/.test(s.kind) ? `<span>&nbsp;· ${esc(s.text)}</span>` : '') : `<span>${esc(s.text)}</span>`}</a></li>`).join('');
+  });
+}
+/* GitHub profile cards (About section): label, purpose and link come from data/socials.json → "github". */
+function renderGithubCards(d){
+  document.querySelectorAll('[data-github-list]').forEach(box => {
+    const list = (d.github || []).filter(g => safeUrl(g.url)); if(!list.length){ box.hidden = true; return; }
+    box.innerHTML = list.map(g => `<li><a class="gh-card ${g.id === 'organization' ? 'org' : 'personal'}" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.label)}: github.com/${esc(g.handle)} (opens in a new tab)">
+      <span class="gh-ic">${CYMOR.icon.github}</span>
+      <span class="gh-tx"><span class="gh-kind">${g.id === 'organization' ? 'Organization' : 'Personal'}</span><b>${esc(g.label)}</b><span class="gh-handle">github.com/${esc(g.handle)}</span><span class="gh-desc">${esc(g.description)}</span></span>
+      <span class="gh-go" aria-hidden="true">${CYMOR.icon.ext}</span></a></li>`).join('');
+    box.hidden = false;
   });
 }
 window.CYMOR_SOCIALS_P.then(d => {
+  renderGithubCards(d || {});
   CYMOR.social = d || {};
   CYMOR.bindContact(document); renderSocialLists();
   const e = document.querySelectorAll('[data-social-email]'); e.forEach(x => { x.textContent = d.email || ''; });

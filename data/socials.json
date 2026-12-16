@@ -1,7 +1,29 @@
 {
   "email": "simionnashy09@gmail.com",
-  "whatsapp": ["0113821327", "0784074568"],
-  "instagram": ["mr.smiley_cymor", "simion____nashy"],
+  "whatsapp": [
+    "0113821327",
+    "0784074568"
+  ],
+  "instagram": [
+    "mr.smiley_cymor",
+    "simion____nashy"
+  ],
   "telegram": "smileycymor",
-  "tiktok": "yourbestedits09"
+  "tiktok": "yourbestedits09",
+  "github": [
+    {
+      "id": "personal",
+      "label": "Personal GitHub",
+      "handle": "nashera28bomu-pixel",
+      "url": "https://github.com/nashera28bomu-pixel",
+      "description": "My personal development account, where I build, experiment with, and maintain individual projects."
+    },
+    {
+      "id": "organization",
+      "label": "CYMOR TECH SERVICES GitHub",
+      "handle": "cymortechservices",
+      "url": "https://github.com/cymortechservices",
+      "description": "The official organization account for CYMOR TECH SERVICES and its software projects."
+    }
+  ]
 }

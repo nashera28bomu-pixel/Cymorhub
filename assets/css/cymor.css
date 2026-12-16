@@ -7,24 +7,26 @@ html.intro-on #main,html.intro-on .nav-float,html.intro-on .foot,html.intro-on .
 #intro{position:fixed;inset:0;z-index:2000;background:var(--bg-deep);overflow:hidden;cursor:pointer;transition:opacity .6s var(--ease),transform .8s var(--ease),filter .6s}
 #intro-canvas{position:absolute;inset:0;width:100%;height:100%}
 .intro-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(5,6,9,.9) 100%)}
-.intro-copy{position:absolute;left:0;right:0;bottom:15vh;text-align:center;padding:0 16px;display:grid;justify-items:center}
+#intro{height:100vh;height:100dvh}
+/* Intro copy: one grid cell filling the viewport, centred on both axes (the emblem is lifted above it in intro.js), stacked above canvas + vignette. */
+.intro-copy{position:absolute;inset:0;z-index:3;pointer-events:none;text-align:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));display:grid;place-content:center;justify-items:center;text-shadow:0 2px 24px rgba(5,6,9,.85)}
 .intro-line,.intro-brand{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .9s var(--ease),letter-spacing 1.4s var(--ease)}
 .intro-line{font:500 clamp(14px,2.4vw,22px) var(--font-display);letter-spacing:.38em;color:var(--gold-light)}
 .intro-line.on,.intro-brand.on{opacity:1;transform:none;letter-spacing:.5em}
-.intro-brand{font:600 clamp(20px,4.6vw,46px) var(--font-display);letter-spacing:.2em;white-space:nowrap}
+.intro-brand{font:600 clamp(20px,4.6vw,46px) var(--font-display);letter-spacing:.2em;white-space:nowrap;max-width:100%}
 .intro-brand.on{letter-spacing:.24em}
 .intro-brand .sheen{background:linear-gradient(100deg,#b89a52 0%,#f6e6b0 45%,#fff8dc 50%,#f6e6b0 55%,#b89a52 100%);background-size:250% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
 .intro-brand.on .sheen{animation:sheen 1.8s var(--ease) .1s forwards}
 @keyframes sheen{to{background-position:-20% 0}}
-.intro-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:11px 18px;font:500 11px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(244,241,233,.05);border:1px solid var(--line-strong);border-radius:100px;cursor:pointer;opacity:0;transition:opacity .4s,border-color .2s,color .2s}
+.intro-skip{position:absolute;z-index:4;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;padding:11px 18px;font:500 11px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(244,241,233,.05);border:1px solid var(--line-strong);border-radius:100px;cursor:pointer;opacity:0;transition:opacity .4s,border-color .2s,color .2s}
 .intro-skip.show{opacity:1}.intro-skip:hover{border-color:var(--gold);color:var(--gold-light)}
 .intro-static{display:none}
-#intro.static .intro-static{display:grid;position:absolute;inset:0;place-items:center;padding-bottom:12vh}
+#intro.static .intro-static{display:grid;position:absolute;inset:0;z-index:2;place-items:center;transform:translateY(-24vh)}
 #intro.static #intro-canvas{display:none}
 #intro.static .intro-brand{transition:opacity .6s}
 #intro.exit{opacity:0;transform:scale(1.06);filter:blur(8px);pointer-events:none}
 #intro.fast-out{opacity:0;pointer-events:none;transition:opacity .25s}
-@media(max-width:600px){.intro-brand{letter-spacing:.12em!important}.intro-line{letter-spacing:.22em!important}}
+@media(max-width:600px){.tw-cursor{width:2px}.intro-brand{letter-spacing:.12em!important}.intro-line{letter-spacing:.22em!important}}
 
 /* ---------- floating navigation ---------- */
 .nav-float{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:900;width:min(1120px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:100px;transition:background .3s,box-shadow .3s}
@@ -73,7 +75,14 @@ html.intro-on #main,html.intro-on .nav-float,html.intro-on .foot,html.intro-on .
 
 .h1-a,.h1-b{display:block}.h1-b{color:rgba(244,241,233,.62);margin-top:4px}
 .hero h1 em{font-style:normal;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-rot{margin:20px 0 0;min-height:1.6em;font:500 clamp(16px,2vw,22px) var(--font-display);color:var(--emerald-lit);letter-spacing:.01em}
+.hero-rot{margin:20px 0 0;display:grid;font:500 clamp(16px,2vw,22px)/1.45 var(--font-display);color:var(--emerald-lit);letter-spacing:.01em;max-width:34em}
+/* Typewriter: the invisible ghosts (all five sentences) share one grid cell with the live text, so the box is always as tall as the longest sentence → zero layout shift. */
+.tw-ghost{grid-area:1/1;visibility:hidden;pointer-events:none}.tw-sizer{display:contents}
+.tw-live{grid-area:1/1;transition:none}
+.tw-cursor{display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.16em;background:var(--gold-light);box-shadow:0 0 8px rgba(var(--gold-rgb),.55);animation:tw-blink 1.05s steps(1) infinite}
+.hero-rot.typing .tw-cursor{animation:none;opacity:1}
+.hero-rot.tw-static .tw-cursor{display:none}
+@keyframes tw-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .rot{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease)}.rot.out{opacity:0;transform:translateY(8px)}
 .hero-sub{margin:14px 0 0;max-width:56ch;color:var(--muted);font-size:clamp(15px,1.5vw,17.5px);line-height:1.65}
 .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:26px}

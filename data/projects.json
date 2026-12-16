@@ -14,7 +14,8 @@
     "category": "tools",
     "status": "Live",
     "version": "v1.0",
-    "url": "https://cymoronlinespeedtest.vercel.app"
+    "url": "https://cymoronlinespeedtest.vercel.app",
+    "repoUrl": "https://github.com/cymortechservices/cymoronlinespeedtest"
   },
   {
     "id": "cymor-vcf",
@@ -31,7 +32,8 @@
     "category": "tools",
     "status": "Live",
     "version": "v1.0",
-    "url": "https://cymorvcf.vercel.app"
+    "url": "https://cymorvcf.vercel.app",
+    "repoUrl": "https://github.com/cymortechservices/CYMORVCF"
   },
   {
     "id": "cymor-love-hub",
@@ -49,6 +51,7 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://cymorlovehub-ejf3.onrender.com",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/Cymorlovehub09",
     "tags": [
       "ai"
     ]
@@ -89,6 +92,7 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://cymor-aii.vercel.app",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/CymorAii",
     "featured": true,
     "tags": [
       "ai"
@@ -115,6 +119,7 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://cymortune09-seven.vercel.app",
+    "repoUrl": "https://github.com/cymortechservices/tune09",
     "tags": [
       "pwa"
     ]
@@ -135,6 +140,7 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://rumionnovelhub-brown.vercel.app",
+    "repoUrl": "https://github.com/cymortechservices/rumionnovelhub",
     "tech": [
       "Open Library"
     ]
@@ -175,6 +181,7 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://cymorcodelearner09.vercel.app",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/cymor-ytdlp-api",
     "tech": [
       "Firebase"
     ]
@@ -194,7 +201,8 @@
     "category": "apps",
     "status": "Live",
     "version": "v1.0",
-    "url": "https://cymor-all-video-downloader.vercel.app"
+    "url": "https://cymor-all-video-downloader.vercel.app",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/CymorAllVideoDownloader"
   },
   {
     "id": "cymor-tiktok-downloader",
@@ -229,6 +237,7 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://cymorwebsitebuilder.onrender.com",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/Cymorwebsitebuilder",
     "featured": true,
     "tags": [
       "ai"
@@ -256,7 +265,8 @@
   "category": "apps",
   "status": "Live",
   "version": "v1.0",
-  "url": "https://cloudy-rho.vercel.app"
+  "url": "https://cloudy-rho.vercel.app",
+  "repoUrl": "https://github.com/cymortechservices/cloudy"
   },
   {
     "id": "cymor-news-hub",
@@ -274,10 +284,79 @@
     "status": "Live",
     "version": "v1.0",
     "url": "https://cymorludogame.onrender.com",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/Cymornewshub",
     "featured": true,
     "tags": [
       "ai",
       "pwa"
+    ]
+  },
+  {
+    "id": "cymor-todo",
+    "name": "CYMOR Todo App",
+    "icon": "✅",
+    "shortDescription": "Plan, organize and manage your daily activities.",
+    "description": "A productivity application designed to help users plan, organize, and manage their daily activities efficiently.",
+    "features": [
+      "Plan your day",
+      "Organize your tasks",
+      "Manage daily activities efficiently"
+    ],
+    "category": "apps",
+    "shot": false,
+    "status": "Live",
+    "url": "https://cymortodoapp.vercel.app",
+    "repoUrl": "https://github.com/nashera28bomu-pixel/Cymortodoapp",
+    "tags": [
+      "Productivity",
+      "Task Management",
+      "Web Application"
+    ]
+  },
+  {
+    "id": "cymor-coursechecker",
+    "name": "CYMOR CourseChecker",
+    "icon": "🎓",
+    "shortDescription": "Find the degree courses your KCSE results qualify you for.",
+    "description": "An educational guidance platform that helps Form Four leavers identify degree courses they qualify for based on their KCSE results. It is designed to help students explore suitable university degree opportunities and make better-informed course choices. CourseChecker is a course eligibility and guidance tool — it does not guarantee university admission or placement.",
+    "features": [
+      "Check degree-course eligibility from KCSE results",
+      "Built for Form Four leavers",
+      "Explore suitable university degree opportunities"
+    ],
+    "category": "apps",
+    "shot": false,
+    "status": "Live",
+    "url": "https://www.synchro.co.ke",
+    "repoUrl": "https://github.com/cymortechservices/cymorcoursechecker",
+    "tags": [
+      "Education Technology",
+      "KUCCPS Guidance",
+      "Career Guidance"
+    ]
+  },
+  {
+    "id": "smileycymormd",
+    "name": "SmileyCymorMD",
+    "icon": "🤖",
+    "shortDescription": "A WhatsApp automation bot with multiple commands and utilities.",
+    "description": "A WhatsApp automation bot featuring multiple commands and utility functions, designed to provide an interactive WhatsApp experience and automate selected messaging tasks.",
+    "features": [
+      "Multiple commands and utility functions",
+      "Interactive WhatsApp experience",
+      "Automates selected messaging tasks"
+    ],
+    "category": "bots",
+    "url": null,
+    "repoUrl": "https://github.com/cymortechservices/smileycymormd",
+    "pairingUrl": "https://smiley-cymor-pair.onrender.com",
+    "tech": [
+      "JavaScript"
+    ],
+    "tags": [
+      "WhatsApp Bot",
+      "Automation",
+      "Messaging"
     ]
   }
 ]

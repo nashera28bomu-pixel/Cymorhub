@@ -1,7 +1,8 @@
 /*
   PROJECT SHOWCASE — renders data/projects.json (URLs are used EXACTLY as written; never rewritten).
   Fields: id, name, icon, shortDescription, description, features[], category, status, version, url
-  Optional: featured, tags[], tech[], githubUrl, thumb (default screenshot: assets/projects/<id>.jpg)
+  Links: url (live site) | liveUrl, repoUrl (source code; legacy githubUrl still works), pairingUrl (WhatsApp pairing site)
+  Optional: shot:false (no screenshot yet → branded card instead of a 404), featured, tags[], tech[], thumb (default screenshot: assets/projects/<id>.jpg)
   Provides: featured carousel + gallery cards. Detail view: modal.js / case-studies.js. Filters: search.js.
 */
 window.CYMOR_PROJECTS = [];
@@ -15,20 +16,23 @@ function buildTags(p){
   return tags;
 }
 function thumbHTML(p, eager){
-  const src = p.thumb || (p.url ? `assets/projects/${p.id}.jpg` : '');
+  const src = p.shot === false ? '' : p.thumb || (CYMOR.projectLinks(p).live ? `assets/projects/${p.id}.jpg` : '');
   const img = src ? `<img src="${esc(src)}" alt="Screenshot of ${esc(p.name)}" width="1280" height="720" ${eager ? '' : 'loading="lazy"'} decoding="async" data-shot>` : '';
   return `<div class="thumb-art" style="--h:${hue(p.id)}"><span class="ta-icon" aria-hidden="true">${esc(p.icon || '🚀')}</span><b>${esc(p.name)}</b></div>${img}`;
 }
-function badge(p){ return `<span class="status-badge ${esc((p.status || '').toLowerCase())}"><span class="dot"></span>${esc(p.status || '')}</span>`; }
+function badge(p){ if(!p.status) return ''; return `<span class="status-badge ${esc((p.status || '').toLowerCase())}"><span class="dot"></span>${esc(p.status || '')}</span>`; }
 const host = u => { try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(e){ return ''; } };
 
+/* Independent action buttons — each renders only when its URL exists. They are real <a> links, so a click never reaches the card's modal handler. */
 function actionsHTML(p){
-  const live = p.url && safeUrl(p.url), gh = p.githubUrl && safeUrl(p.githubUrl);
-  return `<div class="pc-actions">
-    ${live ? `<a class="btn-mini primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.name)} (opens in a new tab)">View Project <span aria-hidden="true">↗</span></a>` : `<span class="btn-mini disabled">Coming Soon</span>`}
-    <button type="button" class="btn-mini" data-open="${esc(p.id)}" aria-label="Details for ${esc(p.name)}">Details</button>
-    ${gh ? `<a class="btn-mini" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on GitHub (opens in a new tab)">GitHub</a>` : ''}
-  </div>`;
+  const L = CYMOR.projectLinks(p), owner = L.repo && CYMOR.repoOwner(L.repo);
+  const ext = (href, cls, text, aria, icon) => `<a class="btn-mini ${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)} (opens in a new tab)">${icon || ''}<span>${text}</span>${CYMOR.icon.ext}</a>`;
+  const btns = [];
+  if(L.live) btns.push(ext(L.live, 'primary', 'Live Demo', `Live demo of ${p.name}`));
+  if(L.pair) btns.push(ext(L.pair, L.live ? '' : 'primary', 'Pair WhatsApp Device', `Pair a WhatsApp device with ${p.name}`));
+  if(L.repo) btns.push(ext(L.repo, 'src', 'Source Code', `Source code of ${p.name} on GitHub${owner ? ' — ' + owner.label : ''}`, CYMOR.icon.github));
+  if(!btns.length) btns.push('<span class="btn-mini disabled">Coming Soon</span>');
+  return `<div class="pc-actions">${btns.join('')}<button type="button" class="btn-mini ghost" data-open="${esc(p.id)}" aria-label="Details for ${esc(p.name)}">Details</button></div>`;
 }
 function projectCardHTML(p, i){
   return `
@@ -63,7 +67,7 @@ function renderFeatured(list){
         <p>${esc(p.shortDescription)}</p>
         <ul class="feat-points">${(p.features || []).slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="project-tags">${buildTags(p).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-        <div class="feat-cta">${p.url && safeUrl(p.url) ? `<a class="btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Explore ${esc(p.name)} ↗</a>` : ''}<button type="button" class="btn-ghost" data-open="${esc(p.id)}">Read case study</button></div>
+        <div class="feat-cta">${CYMOR.projectLinks(p).live ? `<a class="btn-primary" href="${esc(CYMOR.projectLinks(p).live)}" target="_blank" rel="noopener noreferrer">Explore ${esc(p.name)} ↗</a>` : ''}${CYMOR.projectLinks(p).repo ? `<a class="btn-ghost" href="${esc(CYMOR.projectLinks(p).repo)}" target="_blank" rel="noopener noreferrer" aria-label="Source code of ${esc(p.name)} on GitHub (opens in a new tab)">${CYMOR.icon.github} Source Code</a>` : ''}<button type="button" class="btn-ghost" data-open="${esc(p.id)}">Read case study</button></div>
       </div>
     </article>`).join('');
   const dots = document.getElementById('featured-dots');

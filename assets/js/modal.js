@@ -12,19 +12,21 @@
       <p class="modal-desc">${esc(p.description || p.shortDescription)}</p>
       ${sec('Capabilities', (p.features || []).length ? `<ul class="modal-features">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : '')}
       ${tags.length ? sec('Technologies', `<div class="modal-tags project-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>`) : ''}
-      <dl class="modal-facts"><div><dt>Status</dt><dd>${esc(p.status || '—')}</dd></div><div><dt>Version</dt><dd>${esc(p.version || '—')}</dd></div><div><dt>Type</dt><dd>${esc(catLabel(p.category))}</dd></div></dl>`;
+      <dl class="modal-facts">${p.status ? `<div><dt>Status</dt><dd>${esc(p.status)}</dd></div>` : ''}${p.version ? `<div><dt>Version</dt><dd>${esc(p.version)}</dd></div>` : ''}<div><dt>Type</dt><dd>${esc(catLabel(p.category))}</dd></div>${CYMOR.projectLinks(p).repo && CYMOR.repoOwner(CYMOR.projectLinks(p).repo) ? `<div><dt>Maintained by</dt><dd>${esc(CYMOR.repoOwner(CYMOR.projectLinks(p).repo).label)}</dd></div>` : ''}</dl>`;
   }
   function html(p){
     const cs = window.CYMOR.caseStudy && window.CYMOR.caseStudy.has(p);
-    const live = p.url && safeUrl(p.url), gh = p.githubUrl && safeUrl(p.githubUrl);
+    const L = CYMOR.projectLinks(p), owner = L.repo && CYMOR.repoOwner(L.repo);
     const waMsg = `Hello CYMOR TECH SERVICES, I saw ${p.name} on your website and I'd like to discuss something similar.`;
     return `
       <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close project details">✕</button>
       <div class="modal-handle"></div>
       ${cs ? window.CYMOR.caseStudy.render(p) : standard(p)}
       <div class="modal-ctas">
-        ${live ? `<a class="btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Live website ↗</a>` : '<span class="btn-ghost disabled">Coming Soon</span>'}
-        ${gh ? `<a class="btn-ghost" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
+        ${L.live ? `<a class="btn-primary" href="${esc(L.live)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : ''}
+        ${L.pair ? `<a class="${L.live ? 'btn-ghost' : 'btn-primary'}" href="${esc(L.pair)}" target="_blank" rel="noopener noreferrer">Pair WhatsApp Device ↗</a>` : ''}
+        ${L.repo ? `<a class="btn-ghost" href="${esc(L.repo)}" target="_blank" rel="noopener noreferrer" aria-label="Source code of ${esc(p.name)} on GitHub${owner ? ' — ' + esc(owner.label) : ''} (opens in a new tab)">${CYMOR.icon.github} Source Code ↗</a>` : ''}
+        ${!L.live && !L.pair && !L.repo ? '<span class="btn-ghost disabled">Coming Soon</span>' : ''}
         <a class="btn-ghost" data-wa-link data-wa-msg="${esc(waMsg)}" href="#contact" target="_blank" rel="noopener noreferrer">Build something like this</a>
       </div>`;
   }

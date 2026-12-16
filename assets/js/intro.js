@@ -54,9 +54,9 @@
     }
     const stack = [];                               // no labels in the intro — the emblem is the star
     core = new CymorCore(document.getElementById('intro-canvas'), {
-      nodes: mobile ? 70 : 120, labels: stack, rings: false, radius: mobile ? .2 : .25, grow: 0, sat: 0, dust: mobile ? 34 : 70, dprMax: mobile ? 1.5 : 2
+      nodes: mobile ? 70 : 120, labels: stack, rings: false, radius: mobile ? .19 : .18, grow: 0, sat: 0, dust: mobile ? 34 : 70, dprMax: mobile ? 1.5 : 2
     });
-    core.dustA = 0; core.oy = mobile ? -.12 : -.08;
+    core.dustA = 0; core.oy = mobile ? -.2 : -.24;   // emblem sits above the (viewport-centred) intro text
     core.start();
 
     if(quickMode){                                  // repeat visit: ~1.8s
